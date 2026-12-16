@@ -1,9 +1,44 @@
 <ContentPage x:Class="tindadecomida.Views.MainPage"
              Title="MainPage">
-    <VerticalStackLayout>
+    <VerticalStackLayout Padding="20" Spacing="15">
         <Label 
-            Text="Welcome to .NET MAUI!"
+            Text="Tienda de comida " FontSize="28"  FontAttributes="Bold"
             VerticalOptions="Center" 
             HorizontalOptions="Center" />
+
+        <Border Padding="10" Stroke="Gray" StrokeThickness="1">
+            <Grid RowDefinitions="Auto,Auto,Auto"
+                      ColumnDefinitions="Auto,*"
+                      RowSpacing="8" ColumnSpacing="10">
+
+            <Label Grid.Row="0" Grid.Column="0" Text="Monto incial:"
+                   VerticalOptions="Center" HorizontalOptions="End" />
+            <Entry Grid.Row="0" Grid.Column="1" Keyboard="Numeric" />
+
+            <Label Grid.Row="1" Grid.Column="0" Text="Tasa de interes %:"
+        VerticalOptions="Center" HorizontalOptions="End" />
+            <Entry Grid.Row="1" Grid.Column="1" Keyboard="Numeric" />
+
+            <Label Grid.Row="2" Grid.Column="0" Text="Duracion en años:"
+        VerticalOptions="Center" HorizontalOptions="End" />
+            <Entry Grid.Row="2" Grid.Column="1" Keyboard="Numeric" />
+
+            </Grid>
+        </Border>
+
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+            <Button Text="CALCULAR"/>
+            <Button Text="Limpiar"/>
+        </HorizontalStackLayout>
+
+        <Border Padding="10" Stroke="Gray" StrokeThickness="1">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="Importe de ineteres anual:" />
+                <Label FontAttributes="Bold" HorizontalOptions="Center"/>
+
+                <Label Text="Importe del prestamofina del perioro:" />
+                <Label FontAttributes="Bold" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Border>
     </VerticalStackLayout>
 </ContentPage>
