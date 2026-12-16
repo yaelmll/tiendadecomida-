@@ -1,44 +1,62 @@
-<ContentPage x:Class="tindadecomida.Views.MainPage"
-             Title="MainPage">
-    <VerticalStackLayout Padding="20" Spacing="15">
-        <Label 
-            Text="Tienda de comida " FontSize="28"  FontAttributes="Bold"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:tindadecomida.ViewModels"
+             x:Class="tindadecomida.Views.MainPage"
+             Title="Interés Simple">
 
+    <ContentPage.BindingContext>
+        <vm:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label Text="Interés Simple"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Start" />
+
+        <!-- Datos de entrada -->
         <Border Padding="10" Stroke="Gray" StrokeThickness="1">
             <Grid RowDefinitions="Auto,Auto,Auto"
-                      ColumnDefinitions="Auto,*"
-                      RowSpacing="8" ColumnSpacing="10">
+                  ColumnDefinitions="Auto,*"
+                  RowSpacing="8" ColumnSpacing="10">
 
-            <Label Grid.Row="0" Grid.Column="0" Text="Monto incial:"
-                   VerticalOptions="Center" HorizontalOptions="End" />
-            <Entry Grid.Row="0" Grid.Column="1" Keyboard="Numeric" />
+                <Label Grid.Row="0" Grid.Column="0" Text="Monto inicial:"
+                       VerticalOptions="Center" HorizontalOptions="End" />
+                <Entry Grid.Row="0" Grid.Column="1" Keyboard="Numeric"
+                       Text="{Binding MontoInicial}" />
 
-            <Label Grid.Row="1" Grid.Column="0" Text="Tasa de interes %:"
-        VerticalOptions="Center" HorizontalOptions="End" />
-            <Entry Grid.Row="1" Grid.Column="1" Keyboard="Numeric" />
+                <Label Grid.Row="1" Grid.Column="0" Text="Tasa de interés (%):"
+                       VerticalOptions="Center" HorizontalOptions="End" />
+                <Entry Grid.Row="1" Grid.Column="1" Keyboard="Numeric"
+                       Text="{Binding TasaInteres}" />
 
-            <Label Grid.Row="2" Grid.Column="0" Text="Duracion en años:"
-        VerticalOptions="Center" HorizontalOptions="End" />
-            <Entry Grid.Row="2" Grid.Column="1" Keyboard="Numeric" />
-
+                <Label Grid.Row="2" Grid.Column="0" Text="Duración en años:"
+                       VerticalOptions="Center" HorizontalOptions="End" />
+                <Entry Grid.Row="2" Grid.Column="1" Keyboard="Numeric"
+                       Text="{Binding DuracionAnios}" />
             </Grid>
         </Border>
 
+        <!-- Botones -->
         <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
-            <Button Text="CALCULAR"/>
-            <Button Text="Limpiar"/>
+            <Button Text="Calcular" Command="{Binding CalcularCommand}" />
+            <Button Text="Limpiar" Command="{Binding LimpiarCommand}" />
         </HorizontalStackLayout>
 
+        <!-- Resultados -->
         <Border Padding="10" Stroke="Gray" StrokeThickness="1">
             <VerticalStackLayout Spacing="5">
-                <Label Text="Importe de ineteres anual:" />
-                <Label FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="Importe del interés anual:" />
+                <Label FontAttributes="Bold" HorizontalOptions="Center"
+                       Text="{Binding ImporteInteres}" />
 
-                <Label Text="Importe del prestamofina del perioro:" />
-                <Label FontAttributes="Bold" HorizontalOptions="Center" />
+                <Label Text="Importe total del préstamo al final del periodo:" />
+                <Label FontAttributes="Bold" HorizontalOptions="Center"
+                       Text="{Binding ImporteTotal}" />
             </VerticalStackLayout>
         </Border>
+
     </VerticalStackLayout>
 </ContentPage>

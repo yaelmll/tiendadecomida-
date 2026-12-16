@@ -2,19 +2,20 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace tindadecomida.Models
+namespace tindadecomida.Models;
+public static class CalculadoraInteresSimple
 {
-    internal class CalculadoraInteresSimple
+    // I = P × r × t  (la tasa llega en porcentaje, por eso se divide entre 100)
+    public static decimal CalcularInteresDelPeriodo(
+        decimal capital, decimal tasaPorcentaje, decimal anios)
     {
-        public static decimal Calculadoraperriodo (
-            decimal capital, decimal TasaPorsentaje, decimal anios )
-        {
-            return capital * (TasaPorsentaje / 100m) * anios;
-                }
-        public static decimal alculadoraperriodo(
-             decimal capital, decimal TasaPorsentaje, decimal anios)
-        {
-            return capital * Calculadoraperriodo(capital, TasaPorsentaje, anios);
-        }
+        return capital * (tasaPorcentaje / 100m) * anios;
+    }
+
+    // Monto final = capital + interés
+    public static decimal CalcularImporteTotalPagado(
+        decimal capital, decimal tasaPorcentaje, decimal anios)
+    {
+        return capital + CalcularInteresDelPeriodo(capital, tasaPorcentaje, anios);
     }
 }
